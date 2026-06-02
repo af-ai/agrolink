@@ -1,0 +1,54 @@
+<div class="container auth-wrap">
+  <div class="card auth-card">
+    <h1>Ingresar</h1>
+    <p class="muted">Accede a tu cuenta de AgroLink</p>
+
+    <form (ngSubmit)="submit()" #f="ngForm" class="form">
+      <label class="label" for="email">Email</label>
+      <input
+        id="email"
+        class="input"
+        name="email"
+        type="email"
+        required
+        [(ngModel)]="email"
+        placeholder="proveedor&#64;agrolink.com"
+      />
+
+      <label class="label" for="password">Contrasena</label>
+      <input
+        id="password"
+        class="input"
+        name="password"
+        type="password"
+        required
+        minlength="6"
+        [(ngModel)]="password"
+        placeholder="********"
+      />
+
+      <div class="error" *ngIf="error()">{{ error() }}</div>
+
+      <button
+        class="btn full"
+        type="submit"
+        [disabled]="loading() || f.invalid"
+      >
+        {{ loading() ? "Ingresando..." : "Entrar" }}
+      </button>
+    </form>
+
+    <p class="muted small">
+      No tienes cuenta? <a routerLink="/register">Crea una</a>
+    </p>
+
+    <div class="demo">
+      <h3>Cuentas demo</h3>
+      <ul>
+        <li><b>Admin:</b> admin&#64;agrolink.com / Admin123!</li>
+        <li><b>Proveedor:</b> proveedor&#64;agrolink.com / Proveedor1!</li>
+        <li><b>Agricultor:</b> agricultor&#64;agrolink.com / Agricultor1!</li>
+      </ul>
+    </div>
+  </div>
+</div>

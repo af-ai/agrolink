@@ -1,0 +1,78 @@
+<div class="container auth-wrap">
+  <div class="card auth-card">
+    <h1>Crear cuenta</h1>
+    <p class="muted">Unete a AgroLink en pocos segundos</p>
+
+    <form (ngSubmit)="submit()" #f="ngForm" class="form">
+      <div class="row">
+        <div>
+          <label class="label">Nombre completo o razon social</label>
+          <input
+            class="input"
+            name="fullName"
+            required
+            [(ngModel)]="fullName"
+          />
+        </div>
+        <div>
+          <label class="label">Soy...</label>
+          <select class="select" name="role" required [(ngModel)]="role">
+            <option value="AGRICULTOR">Agricultor (busco insumos)</option>
+            <option value="PROVEEDOR">Proveedor (vendo insumos)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label class="label">Email</label>
+          <input
+            class="input"
+            name="email"
+            type="email"
+            required
+            [(ngModel)]="email"
+          />
+        </div>
+        <div>
+          <label class="label">Telefono (con codigo de pais)</label>
+          <input
+            class="input"
+            name="phone"
+            [(ngModel)]="phone"
+            placeholder="5491100000000"
+          />
+        </div>
+      </div>
+
+      <div *ngIf="role === 'PROVEEDOR'">
+        <label class="label">Nombre comercial</label>
+        <input class="input" name="businessName" [(ngModel)]="businessName" />
+      </div>
+
+      <label class="label">Contrasena (min 6 caracteres)</label>
+      <input
+        class="input"
+        name="password"
+        type="password"
+        required
+        minlength="6"
+        [(ngModel)]="password"
+      />
+
+      <div class="error" *ngIf="error()">{{ error() }}</div>
+
+      <button
+        class="btn full"
+        type="submit"
+        [disabled]="loading() || f.invalid"
+      >
+        {{ loading() ? "Creando..." : "Crear cuenta" }}
+      </button>
+    </form>
+
+    <p class="muted small">
+      Ya tienes cuenta? <a routerLink="/login">Ingresar</a>
+    </p>
+  </div>
+</div>

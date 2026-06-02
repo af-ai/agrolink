@@ -1,0 +1,70 @@
+.auth-wrap {
+max-width: 460px;
+padding-top: 2rem;
+}
+
+.auth-card {
+padding: 2.25rem;
+}
+
+.form {
+display: grid;
+gap: 0.25rem;
+margin-top: 1.25rem;
+}
+
+.form .input {
+margin-bottom: 0.75rem;
+}
+
+.full {
+width: 100%;
+margin-top: 0.75rem;
+}
+
+.small {
+margin-top: 1rem;
+font-size: 0.85rem;
+}
+
+.demo {
+margin-top: 1.5rem;
+padding-top: 1.25rem;
+border-top: 1px dashed var(--line);
+font-size: 0.85rem;
+}
+
+.demo h3 {
+font-size: 1rem;
+margin-bottom: 0.5rem;
+}
+
+.demo ul {
+padding-left: 1.1rem;
+color: var(--ink-soft);
+}
+
+.demo li {
+margin: 0.35rem 0;
+word-break: break-word;
+}
+
+@media (max-width: 768px) {
+.auth-card {
+padding: 1.75rem;
+}
+}
+
+@media (max-width: 480px) {
+.auth-wrap {
+padding-top: 1rem;
+}
+
+.auth-card {
+padding: 1.25rem;
+}
+
+.demo {
+font-size: 0.8rem;
+}
+}
