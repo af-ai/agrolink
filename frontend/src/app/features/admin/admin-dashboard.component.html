@@ -1,0 +1,51 @@
+<div class="container">
+  <h1>Administracion</h1>
+  <p class="muted">Vista global de actividad en AgroLink.</p>
+
+  <div class="stats">
+    <div class="card stat">
+      <span class="label">Solicitudes totales</span>
+      <strong>{{ orders().length }}</strong>
+    </div>
+    <div class="card stat">
+      <span class="label">Pendientes</span>
+      <strong>{{ countBy("PENDIENTE") }}</strong>
+    </div>
+    <div class="card stat">
+      <span class="label">En proceso</span>
+      <strong>{{ countBy("EN_PROCESO") }}</strong>
+    </div>
+    <div class="card stat">
+      <span class="label">Cerradas</span>
+      <strong>{{ countBy("CERRADO") }}</strong>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 1.5rem">
+    <h2>Todas las solicitudes</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Producto</th>
+          <th>Agricultor</th>
+          <th>Proveedor</th>
+          <th>Total</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of orders()">
+          <td>{{ o.id }}</td>
+          <td>{{ o.productName }}</td>
+          <td>{{ o.farmerName }}</td>
+          <td>{{ o.providerName }}</td>
+          <td>$ {{ o.total | number: "1.2-2" }}</td>
+          <td>
+            <span class="badge">{{ o.status }}</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

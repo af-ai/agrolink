@@ -1,0 +1,60 @@
+<div class="app-shell">
+  <header class="app-header">
+    <div class="container header-inner">
+      <a routerLink="/" class="brand">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">AgroLink</span>
+      </a>
+
+      <nav class="nav">
+        <ng-container *ngIf="isAuth()">
+          <a
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >Catalogo</a
+          >
+          <a routerLink="/orders" routerLinkActive="active"
+            >Pedidos</a
+          >
+        </ng-container>
+        <a
+          *ngIf="isProveedor()"
+          routerLink="/proveedor"
+          routerLinkActive="active"
+          >Panel Proveedor</a
+        >
+        <a *ngIf="isAdmin()" routerLink="/admin" routerLinkActive="active"
+          >Admin</a
+        >
+      </nav>
+
+      <div class="auth-cluster">
+        <ng-container *ngIf="!isAuth(); else userBlock">
+          <a routerLink="/login" class="btn btn--ghost">Ingresar</a>
+          <a routerLink="/register" class="btn">Crear cuenta</a>
+        </ng-container>
+        <ng-template #userBlock>
+          <span class="user-pill">
+            <span class="dot"></span>
+            {{ user()?.fullName }}
+          </span>
+          <button class="btn btn--ghost" (click)="logout()">Salir</button>
+        </ng-template>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <router-outlet />
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p class="muted">
+        AgroLink &copy; {{ currentYear }} &middot; Vitrina digital para insumos
+        agricolas
+      </p>
+    </div>
+  </footer>
+</div>

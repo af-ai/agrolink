@@ -1,0 +1,271 @@
+:root {
+--bg: #f4f1e8;
+--bg-elev: #ffffff;
+--ink: #1a2e1a;
+--ink-soft: #4a5d4a;
+--ink-mute: #7a8a7a;
+--accent: #2d6a4f;
+--accent-strong: #1b4332;
+--accent-soft: #d8e2c7;
+--warm: #c97b3c;
+--warm-soft: #f3d9b1;
+--danger: #b23a48;
+--line: #d9d4c2;
+--radius: 14px;
+--radius-pill: 999px;
+--shadow-sm: 0 1px 2px rgba(26, 46, 26, .06);
+--shadow: 0 4px 16px rgba(26, 46, 26, .08);
+}
+
+*, *::before, *::after {
+box-sizing: border-box;
+}
+
+html, body {
+height: 100%;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: 'DM Sans', system-ui, sans-serif;
+background: var(--bg);
+color: var(--ink);
+-webkit-font-smoothing: antialiased;
+line-height: 1.5;
+overflow-x: hidden;
+}
+
+img {
+max-width: 100%;
+display: block;
+}
+
+h1, h2, h3, h4 {
+font-family: 'Fraunces', Georgia, serif;
+font-weight: 700;
+letter-spacing: -.01em;
+color: var(--ink);
+margin: 0 0 .5rem;
+overflow-wrap: break-word;
+}
+
+h1 {
+font-size: clamp(2rem, 4vw, 3.25rem);
+line-height: 1.1;
+}
+
+h2 {
+font-size: 1.5rem;
+}
+
+h3 {
+font-size: 1.15rem;
+}
+
+a {
+color: var(--accent-strong);
+text-decoration: none;
+}
+
+a:hover {
+text-decoration: underline;
+}
+
+button {
+font-family: inherit;
+cursor: pointer;
+}
+
+.container {
+width: 100%;
+max-width: 1180px;
+margin: 0 auto;
+padding: 0 1.5rem;
+}
+
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: .5rem;
+padding: .7rem 1.3rem;
+border-radius: var(--radius-pill);
+font-weight: 600;
+font-size: .95rem;
+border: 1px solid transparent;
+background: var(--accent);
+color: #fff;
+transition: background-color .2s ease, transform .15s ease, box-shadow .2s ease;
+text-align: center;
+}
+
+.btn:hover {
+background: var(--accent-strong);
+transform: translateY(-1px);
+}
+
+.btn:active {
+transform: translateY(0);
+}
+
+.btn[disabled] {
+opacity: .55;
+cursor: not-allowed;
+}
+
+.btn--ghost {
+background: transparent;
+color: var(--accent-strong);
+border-color: var(--accent-strong);
+}
+
+.btn--ghost:hover {
+background: var(--accent-soft);
+color: var(--accent-strong);
+}
+
+.btn--warm {
+background: var(--warm);
+}
+
+.btn--warm:hover {
+background: #a86129;
+}
+
+.btn--danger {
+background: var(--danger);
+}
+
+.card {
+background: var(--bg-elev);
+border: 1px solid var(--line);
+border-radius: var(--radius);
+padding: 1.25rem;
+box-shadow: var(--shadow-sm);
+}
+
+.input,
+.select,
+textarea.input {
+width: 100%;
+padding: .7rem .85rem;
+border-radius: 10px;
+border: 1px solid var(--line);
+background: #fff;
+font-family: inherit;
+font-size: .95rem;
+color: var(--ink);
+transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.input:focus,
+.select:focus,
+textarea.input:focus {
+outline: none;
+border-color: var(--accent);
+box-shadow: 0 0 0 3px rgba(45, 106, 79, .15);
+}
+
+.label {
+display: block;
+font-size: .85rem;
+color: var(--ink-soft);
+margin-bottom: .35rem;
+font-weight: 500;
+}
+
+.grid {
+display: grid;
+gap: 1.25rem;
+}
+
+.badge {
+display: inline-flex;
+align-items: center;
+padding: .2rem .6rem;
+font-size: .75rem;
+font-weight: 600;
+border-radius: var(--radius-pill);
+background: var(--accent-soft);
+color: var(--accent-strong);
+letter-spacing: .02em;
+}
+
+.badge--warm {
+background: var(--warm-soft);
+color: #7a4413;
+}
+
+.badge--mute {
+background: #ecead8;
+color: var(--ink-soft);
+}
+
+.badge--danger {
+background: #f5d8dc;
+color: var(--danger);
+}
+
+.table {
+width: 100%;
+border-collapse: collapse;
+display: block;
+overflow-x: auto;
+}
+
+.table th,
+.table td {
+text-align: left;
+padding: .8rem 1rem;
+border-bottom: 1px solid var(--line);
+font-size: .9rem;
+white-space: nowrap;
+}
+
+.table th {
+color: var(--ink-soft);
+font-weight: 600;
+}
+
+.muted {
+color: var(--ink-mute);
+}
+
+.error {
+background: #f5d8dc;
+color: var(--danger);
+padding: .7rem .9rem;
+border-radius: 10px;
+font-size: .9rem;
+margin: .8rem 0;
+}
+
+.success {
+background: var(--accent-soft);
+color: var(--accent-strong);
+padding: .7rem .9rem;
+border-radius: 10px;
+font-size: .9rem;
+margin: .8rem 0;
+}
+
+@media (max-width: 768px) {
+.container {
+padding: 0 1rem;
+}
+
+.card {
+padding: 1rem;
+}
+}
+
+@media (max-width: 480px) {
+.container {
+padding: 0 .75rem;
+}
+
+.btn {
+width: 100%;
+}
+}

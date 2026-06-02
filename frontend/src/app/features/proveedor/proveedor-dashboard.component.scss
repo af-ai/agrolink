@@ -1,0 +1,53 @@
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  background: transparent;
+  border: 0;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.tab.active {
+  color: var(--accent-strong);
+  border-bottom-color: var(--accent);
+}
+.two-col {
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.5rem;
+}
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.actions-cell {
+  display: flex;
+  gap: 0.35rem;
+}
+.check {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.8rem 0;
+  font-size: 0.9rem;
+}
+.small-select {
+  padding: 0.35rem 0.5rem;
+  font-size: 0.85rem;
+}
+@media (max-width: 900px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,247 @@
+<div class="container">
+  <h1>Panel del Proveedor</h1>
+  <p class="muted">
+    Gestiona tu catalogo y revisa las solicitudes de los agricultores.
+  </p>
+
+  <div class="tabs">
+    <button
+      class="tab"
+      [class.active]="tab() === 'items'"
+      (click)="tab.set('items')"
+    >
+      Items en venta
+    </button>
+    <button
+      class="tab"
+      [class.active]="tab() === 'defs'"
+      (click)="tab.set('defs')"
+    >
+      Definiciones
+    </button>
+    <button
+      class="tab"
+      [class.active]="tab() === 'orders'"
+      (click)="tab.set('orders')"
+    >
+      Solicitudes recibidas
+    </button>
+  </div>
+
+  <!-- DEFINITIONS TAB -->
+  <section *ngIf="tab() === 'defs'" class="grid two-col">
+    <div class="card">
+      <h2>{{ editingDef() ? "Editar definicion" : "Nueva definicion" }}</h2>
+      <label class="label">Nombre</label>
+      <input class="input" [(ngModel)]="defForm.name" />
+      <label class="label">Categoria</label>
+      <input class="input" [(ngModel)]="defForm.category" />
+      <label class="label">Descripcion</label>
+      <textarea
+        class="input"
+        rows="3"
+        [(ngModel)]="defForm.description"
+      ></textarea>
+      <div class="row-2">
+        <div>
+          <label class="label">Precio sugerido</label>
+          <input
+            class="input"
+            type="number"
+            min="0"
+            [(ngModel)]="defForm.suggestedPrice"
+          />
+        </div>
+        <div>
+          <label class="label">URL imagen</label>
+          <input class="input" [(ngModel)]="defForm.imageUrl" />
+        </div>
+      </div>
+      <label class="check">
+        <input type="checkbox" [(ngModel)]="defForm.visible" /> Visible en
+        catalogo publico
+      </label>
+      <div class="actions">
+        <button class="btn" (click)="saveDef()">
+          {{ editingDef() ? "Actualizar" : "Crear" }}
+        </button>
+        <button
+          class="btn btn--ghost"
+          *ngIf="editingDef()"
+          (click)="resetDefForm()"
+        >
+          Cancelar
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Tus definiciones</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Categoria</th>
+            <th>Visible</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let d of defs()">
+            <td>{{ d.name }}</td>
+            <td>{{ d.category }}</td>
+            <td>
+              <span class="badge" [class.badge--mute]="!d.visible">
+                {{ d.visible ? "Visible" : "Oculto" }}
+              </span>
+            </td>
+            <td class="actions-cell">
+              <button class="btn btn--ghost" (click)="editDef(d)">
+                Editar
+              </button>
+              <button class="btn btn--ghost" (click)="deleteDef(d.id)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ITEMS TAB -->
+  <section *ngIf="tab() === 'items'" class="grid two-col">
+    <div class="card">
+      <h2>{{ editingItem() ? "Editar item" : "Nuevo item comercial" }}</h2>
+      <label class="label">Definicion</label>
+      <select class="select" [(ngModel)]="itemForm.definitionId">
+        <option [ngValue]="null">Selecciona...</option>
+        <option *ngFor="let d of defs()" [ngValue]="d.id">{{ d.name }}</option>
+      </select>
+      <div class="row-2">
+        <div>
+          <label class="label">Precio real</label>
+          <input
+            class="input"
+            type="number"
+            min="0"
+            [(ngModel)]="itemForm.price"
+          />
+        </div>
+        <div>
+          <label class="label">Stock</label>
+          <input
+            class="input"
+            type="number"
+            min="0"
+            [(ngModel)]="itemForm.stock"
+          />
+        </div>
+      </div>
+      <div class="row-2">
+        <div>
+          <label class="label">Lote (opcional)</label>
+          <input class="input" [(ngModel)]="itemForm.batch" />
+        </div>
+        <div>
+          <label class="label">Vencimiento</label>
+          <input
+            class="input"
+            type="date"
+            [(ngModel)]="itemForm.expirationDate"
+          />
+        </div>
+      </div>
+      <div class="actions">
+        <button
+          class="btn"
+          (click)="saveItem()"
+          [disabled]="!itemForm.definitionId || !itemForm.price"
+        >
+          {{ editingItem() ? "Actualizar" : "Crear" }}
+        </button>
+        <button
+          class="btn btn--ghost"
+          *ngIf="editingItem()"
+          (click)="resetItemForm()"
+        >
+          Cancelar
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Tus items</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let i of items()">
+            <td>{{ i.name }}</td>
+            <td>$ {{ i.price | number: "1.2-2" }}</td>
+            <td>{{ i.stock }}</td>
+            <td class="actions-cell">
+              <button class="btn btn--ghost" (click)="editItem(i)">
+                Editar
+              </button>
+              <button class="btn btn--ghost" (click)="deleteItem(i.id)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ORDERS TAB -->
+  <section *ngIf="tab() === 'orders'" class="card">
+    <h2>Solicitudes recibidas</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Total</th>
+          <th>Agricultor</th>
+          <th>Estado</th>
+          <th>Accion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of orders()">
+          <td>{{ o.id }}</td>
+          <td>{{ o.productName }}</td>
+          <td>{{ o.quantity }}</td>
+          <td>$ {{ o.total | number: "1.2-2" }}</td>
+          <td>{{ o.farmerName }}</td>
+          <td>
+            <span class="badge">{{ o.status }}</span>
+          </td>
+          <td>
+            <select
+              class="select small-select"
+              [value]="o.status"
+              (change)="advance(o, $any($event.target).value)"
+            >
+              <option [value]="o.status" disabled>Cambiar a...</option>
+              <option
+                *ngFor="let next of nextStatuses(o.status)"
+                [value]="next"
+              >
+                {{ next }}
+              </option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
